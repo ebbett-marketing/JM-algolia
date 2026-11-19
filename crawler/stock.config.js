@@ -72,6 +72,11 @@ new Crawler({
         };
         const group = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         const money = (n) => (n == null ? null : '$' + group(n));
+        // JM's feed writes "Plug in hybrid"; the stock pages' presets and quick filters use Ebbett's "Plug-In Hybrid".
+        const fuel = (v) => {
+          const s = str(v);
+          return s && /^plug[\s-]*in[\s-]*hybrid$/i.test(s) ? 'Plug-In Hybrid' : s;
+        };
 
         const objectID = str(f.objectID);
         if (!objectID) return [];
@@ -124,7 +129,7 @@ new Crawler({
           price_savings_text: saving ? money(saving) : '',
           price_weekly_number: weekly,
           price_weekly_text: money(weekly),
-          fuel_type: str(f.fuel_type),
+          fuel_type: fuel(f.fuel_type),
           doors: num(f.doors),
           seats: num(f.seats),
           safety_stars: num(f.safety_vehicle) != null ? num(f.safety_vehicle) : num(f.safety_driver),

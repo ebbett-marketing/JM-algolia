@@ -845,6 +845,20 @@ body.wd-search-open {
   right: -0.5rem;
 }
 
+/* The Designer's own `.wd-search_arrow.is-next/.is-prev` combo classes (±0.5rem outside, no breakpoint
+   values) load AFTER this sheet and beat the phone positions in the 639px block above, so the next arrow
+   sat 7px past the screen edge and /site-search scrolled sideways on phones. Scoping to the scroller wins
+   on specificity (same fix as EM-124). */
+@media (max-width: 639px) {
+  .wd-search_scroller .wd-search_arrow.is-prev {
+    left: 0.75rem;
+  }
+
+  .wd-search_scroller .wd-search_arrow.is-next {
+    right: 0.75rem;
+  }
+}
+
 /* category-scoped grid */
 .wd-search_grid {
   display: grid;
