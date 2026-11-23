@@ -23,6 +23,10 @@ new Crawler({
   // beyond the sitemap.
   discoveryPatterns: [],
   renderJavaScript: false,
+  // D7: GA4 screenPageViews, added in the dashboard (Crawler → External Data, name "ga4"): service account
+  // algolia-crawler@johnston-motors-search, property 564792415 (JM's GA4), last 30 days. The extractors read
+  // dataSources.ga4.screenPageViews into pageViews (stock_popularity_desc, models_popularity, the Popular tag).
+  externalData: ['ga4'],
   // Staging only: robots.txt disallows everything, and the canonicals still point at
   // www.ebbett.co.nz until D6.
   ignoreRobotsTxtRules: true,
