@@ -18,6 +18,11 @@ new Crawler({
   schedule: 'every 1 day at 5:00 pm',
   sitemaps: ['https://www.johnstonmotors.co.nz/sitemap.xml'],
   startUrls: [],
+  // Staging needed these on (robots Disallow: /, noindex, webflow.io canonicals). Live respects all three.
+  // Kept explicit: `push` PATCHes (merges), so deleting a key never unsets it on the Crawler.
+  ignoreRobotsTxtRules: false,
+  ignoreNoIndex: false,
+  ignoreCanonicalTo: false,
   // Only URLs some action's pathsToMatch accepts are fetched (cars, models, site pages); nothing is discovered
   // beyond the sitemap.
   discoveryPatterns: [],
