@@ -8,8 +8,7 @@
 // Stock | Vehicles template's page head code). The extractor turns it into the record shape the
 // Ebbett 3.0 stock search, compare and nav search already read, so that code runs unchanged.
 //
-// At launch (Task C): swap johnston-motors.webflow.io for JM's domain, verify that domain in
-// the Crawler, and drop the three staging-only `ignore*` overrides.
+// Live on https://www.johnstonmotors.co.nz since launch (Thu 26 Nov 2026); the domain is verified in the Crawler.
 new Crawler({
   appId: 'EMQLKN9FHC',
   apiKey: 'SET_IN_DASHBOARD',
@@ -17,7 +16,7 @@ new Crawler({
   maxUrls: 300, // ~75 cars + ~32 models + ~34 site pages today; the agreement sizes stock for 100
   // The plan enforces >= 23 h between scheduled crawls. 17:00 UTC = 6am NZDT (5am NZST).
   schedule: 'every 1 day at 5:00 pm',
-  sitemaps: ['https://johnston-motors.webflow.io/sitemap.xml'],
+  sitemaps: ['https://www.johnstonmotors.co.nz/sitemap.xml'],
   startUrls: [],
   // Only URLs some action's pathsToMatch accepts are fetched (cars, models, site pages); nothing is discovered
   // beyond the sitemap.
@@ -27,11 +26,6 @@ new Crawler({
   // algolia-crawler@johnston-motors-search, property 564792415 (JM's GA4), last 30 days. The extractors read
   // dataSources.ga4.screenPageViews into pageViews (stock_popularity_desc, models_popularity, the Popular tag).
   externalData: ['ga4'],
-  // Staging only: robots.txt disallows everything, and the canonicals still point at
-  // www.ebbett.co.nz until D6.
-  ignoreRobotsTxtRules: true,
-  ignoreNoIndex: true,
-  ignoreCanonicalTo: true,
   safetyChecks: {
     beforeIndexPublishing: {
       // A broken template drops every record and is blocked; a busy sales day (a few cars
@@ -42,7 +36,7 @@ new Crawler({
   actions: [
     {
       indexName: 'stock',
-      pathsToMatch: ['https://johnston-motors.webflow.io/inventory/**'],
+      pathsToMatch: ['https://www.johnstonmotors.co.nz/inventory/**'],
       recordExtractor: ({ url, $, dataSources }) => {
         const raw = $('script#wd-algolia-record').html();
         if (!raw) return [];
@@ -174,7 +168,7 @@ new Crawler({
       // Ebbett's `models` index, which client/cms_ev-range/search.js was written for. Every published model is
       // indexed; the page itself filters to EV and PHEV.
       indexName: 'models',
-      pathsToMatch: ['https://johnston-motors.webflow.io/model/**'],
+      pathsToMatch: ['https://www.johnstonmotors.co.nz/model/**'],
       recordExtractor: ({ url, $, dataSources }) => {
         const raw = $('script#wd-algolia-model').html();
         if (!raw) return [];
@@ -247,13 +241,13 @@ new Crawler({
       // pages are left out (the first two have their own indices; JM's dealership pages are hidden).
       indexName: 'pages',
       pathsToMatch: [
-        'https://johnston-motors.webflow.io',
-        'https://johnston-motors.webflow.io/**',
-        '!https://johnston-motors.webflow.io/inventory/**',
-        '!https://johnston-motors.webflow.io/product/**',
-        '!https://johnston-motors.webflow.io/stock/**',
-        '!https://johnston-motors.webflow.io/model/**',
-        '!https://johnston-motors.webflow.io/dealership/**',
+        'https://www.johnstonmotors.co.nz',
+        'https://www.johnstonmotors.co.nz/**',
+        '!https://www.johnstonmotors.co.nz/inventory/**',
+        '!https://www.johnstonmotors.co.nz/product/**',
+        '!https://www.johnstonmotors.co.nz/stock/**',
+        '!https://www.johnstonmotors.co.nz/model/**',
+        '!https://www.johnstonmotors.co.nz/dealership/**',
       ],
       recordExtractor: ({ url, $ }) => {
         const path = (url.pathname.replace(/\/+$/, '') || '/');
