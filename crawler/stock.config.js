@@ -13,7 +13,9 @@ new Crawler({
   appId: 'EMQLKN9FHC',
   apiKey: 'SET_IN_DASHBOARD',
   rateLimit: 4,
-  maxUrls: 300, // ~75 cars + ~32 models + ~34 site pages today; the agreement sizes stock for 100
+  // A safety cap, not a cost: 287 URLs crawled on 6 Dec 2026 (100 cars, 32 models, site pages). URLs past the cap are
+  // silently left out, so keep it well above the sitemap. The 10K crawls/month quota is the real limit.
+  maxUrls: 500,
   // The plan enforces >= 23 h between scheduled crawls. 17:00 UTC = 6am NZDT (5am NZST).
   schedule: 'every 1 day at 5:00 pm',
   sitemaps: ['https://www.johnstonmotors.co.nz/sitemap.xml'],
